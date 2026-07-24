@@ -1,0 +1,64 @@
+/* css/components.css */
+
+/* --- Navegación en el Encabezado --- */
+.header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.header__nav-link {
+    display: inline-block;
+    padding: 6px 16px; /* Botones más compactos (reducido de 10px 20px) */
+    border-radius: 6px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.88rem; /* Fuente ligeramente más fina */
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Efecto Hover (Al pasar el mouse o trackpad) */
+.header__nav-link:hover {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 150, 199, 0.35);
+}
+
+/* Estado Activo (Página actual) */
+.header__nav-link.active {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    box-shadow: 0 4px 12px rgba(0, 150, 199, 0.5);
+}
+
+/* --- Contenedor del Mapa --- */
+#map-container {
+    width: 100%;
+    height: 520px;
+    border-radius: 10px;
+    border: 2px solid var(--color-primario);
+    overflow: hidden;
+    background-color: var(--color-secundario);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Adaptación de botones en pantallas pequeñas */
+@media screen and (max-width: 480px) {
+    .header__nav-list {
+        width: 100%;
+        gap: 8px;
+    }
+    
+    .header__nav-link {
+        flex: 1;
+        text-align: center;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}

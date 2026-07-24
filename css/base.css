@@ -1,0 +1,70 @@
+/* css/base.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de colores extraída del logotipo industrial */
+    --color-primario: #1E3A5F;       /* Azul Marino Industrial (Encabezado) */
+    --color-acento: #0096C7;         /* Azul Cian / Agua (Botones y activos) */
+    --color-secundario: #64748B;     /* Gris Acero Metálico (Soporte) */
+    
+    /* Colores de contenido y bordes */
+    --color-fondo-panel: rgba(255, 255, 255, 0.88);
+    --color-borde: #cbd5e1;
+    --color-texto-base: #0f172a;
+    --fuente-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: var(--fuente-base);
+    color: var(--color-texto-base);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fondo visible, con desenfoque moderado y movimiento natural de trackpad */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    background-image: url('../Images/Encabezado.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    filter: blur(4px); /* Difuminado suave para que se noten las formas industriales */
+    opacity: 0.75;     /* Excelente visibilidad sin encandilar */
+    z-index: -2;
+}
+
+/* Ligera capa de contraste para garantizar que el texto se lea perfectamente */
+body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    background-color: rgba(248, 250, 252, 0.45); /* Capa mucho más transparente */
+    z-index: -1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
